@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TaskFlow — Workflow Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="logo">
+        <span class="logo-icon">◈</span>
+        <span class="logo-text">TaskFlow</span>
+      </div>
+
+      <nav class="nav" role="tablist" aria-label="Workflow sections">
+        <button class="nav-item active" data-section="preparation" role="tab" aria-selected="true">
+          <span class="nav-icon">①</span>
+          <span class="nav-label">Preparation</span>
+          <span class="nav-count" id="count-preparation">0</span>
+        </button>
+        <button class="nav-item" data-section="work" role="tab" aria-selected="false">
+          <span class="nav-icon">②</span>
+          <span class="nav-label">Work</span>
+          <span class="nav-count" id="count-work">0</span>
+        </button>
+        <button class="nav-item" data-section="results" role="tab" aria-selected="false">
+          <span class="nav-icon">③</span>
+          <span class="nav-label">Results</span>
+          <span class="nav-count" id="count-results">0</span>
+        </button>
+        <button class="nav-item" data-section="solution" role="tab" aria-selected="false">
+          <span class="nav-icon">④</span>
+          <span class="nav-label">Solution</span>
+          <span class="nav-count" id="count-solution">0</span>
+        </button>
+        <div class="nav-divider"></div>
+        <button class="nav-item" data-section="colors" role="tab" aria-selected="false">
+          <span class="nav-icon">◐</span>
+          <span class="nav-label">Colors</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-ring" id="progress-ring" aria-label="Overall progress">
+          <svg viewBox="0 0 36 36">
+            <circle class="ring-bg" cx="18" cy="18" r="15.9" />
+            <circle class="ring-fill" cx="18" cy="18" r="15.9" id="ring-fill" />
+          </svg>
+          <span class="progress-text" id="progress-text">0%</span>
+        </div>
+        <p class="progress-label">Overall progress</p>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <div class="header-content">
+          <h1 class="section-title" id="section-title">Preparation</h1>
+          <p class="section-desc" id="section-desc">Plan and prepare before starting work.</p>
+        </div>
+        <div class="header-actions" id="header-actions">
+          <button class="btn btn-ghost" id="clear-completed" title="Clear completed tasks">
+            Clear done
+          </button>
+        </div>
+      </header>
+
+      <!-- Task sections -->
+      <section class="panel active" id="panel-preparation" role="tabpanel">
+        <div class="task-input">
+          <input type="text" class="input" id="input-preparation" placeholder="Add a preparation task…" autocomplete="off" />
+          <button class="btn btn-primary" data-add="preparation">Add</button>
+        </div>
+        <ul class="task-list" id="list-preparation"></ul>
+      </section>
+
+      <section class="panel" id="panel-work" role="tabpanel">
+        <div class="task-input">
+          <input type="text" class="input" id="input-work" placeholder="Add a work task…" autocomplete="off" />
+          <button class="btn btn-primary" data-add="work">Add</button>
+        </div>
+        <ul class="task-list" id="list-work"></ul>
+      </section>
+
+      <section class="panel" id="panel-results" role="tabpanel">
+        <div class="task-input">
+          <input type="text" class="input" id="input-results" placeholder="Add a results task…" autocomplete="off" />
+          <button class="btn btn-primary" data-add="results">Add</button>
+        </div>
+        <ul class="task-list" id="list-results"></ul>
+      </section>
+
+      <section class="panel" id="panel-solution" role="tabpanel">
+        <div class="task-input">
+          <input type="text" class="input" id="input-solution" placeholder="Add a solution task…" autocomplete="off" />
+          <button class="btn btn-primary" data-add="solution">Add</button>
+        </div>
+        <ul class="task-list" id="list-solution"></ul>
+      </section>
+
+      <!-- Colors section -->
+      <section class="panel" id="panel-colors" role="tabpanel">
+        <div class="colors-grid">
+          <div class="color-card">
+            <h3>Theme Presets</h3>
+            <p class="color-desc">Choose a color scheme for the entire application.</p>
+            <div class="theme-presets" id="theme-presets"></div>
+          </div>
+
+          <div class="color-card">
+            <h3>Custom Accent</h3>
+            <p class="color-desc">Pick your own accent color.</p>
+            <div class="custom-color">
+              <input type="color" id="accent-picker" value="#6c5ce7" aria-label="Custom accent color" />
+              <input type="text" class="input input-mono" id="accent-hex" value="#6c5ce7" maxlength="7" spellcheck="false" />
+              <button class="btn btn-primary" id="apply-accent">Apply</button>
+            </div>
+          </div>
+
+          <div class="color-card">
+            <h3>Section Colors</h3>
+            <p class="color-desc">Assign a unique color to each workflow stage.</p>
+            <div class="section-colors" id="section-colors"></div>
+          </div>
+
+          <div class="color-card preview-card">
+            <h3>Preview</h3>
+            <p class="color-desc">See how your colors look together.</p>
+            <div class="color-preview" id="color-preview">
+              <div class="preview-chip" data-preview="preparation">Preparation</div>
+              <div class="preview-chip" data-preview="work">Work</div>
+              <div class="preview-chip" data-preview="results">Results</div>
+              <div class="preview-chip" data-preview="solution">Solution</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
